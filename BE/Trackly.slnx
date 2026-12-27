@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Trackly.Api/Trackly.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Trackly.Api.Tests/Trackly.Api.Tests.csproj" />
+  </Folder>
+</Solution>
