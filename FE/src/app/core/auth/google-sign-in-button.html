@@ -1,0 +1,17 @@
+<div #buttonHost class="button-host" [class.busy]="status() === 'signing-in'"></div>
+
+@switch (status()) {
+  @case ('loading') {
+    <p class="status" role="status">Loading Google Sign-In…</p>
+  }
+  @case ('signing-in') {
+    <p class="status" role="status">Signing you in…</p>
+  }
+  @case ('load-error') {
+    <p class="error" role="alert">Google Sign-In could not load. Check your connection.</p>
+    <button type="button" class="retry" (click)="retry()">Try again</button>
+  }
+  @case ('sign-in-error') {
+    <p class="error" role="alert">Sign-in failed. Please try again.</p>
+  }
+}

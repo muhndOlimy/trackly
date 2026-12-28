@@ -1,0 +1,13 @@
+<section class="home">
+  @if (profile.error()) {
+    <p class="error" role="alert">Could not load your profile.</p>
+    <button type="button" (click)="profile.reload()">Try again</button>
+  } @else if (profile.value(); as user) {
+    <h1 dir="auto">Hi, {{ user.displayName }}</h1>
+    <p class="email" dir="auto">{{ user.email }}</p>
+  } @else {
+    <p role="status">Loading your profile…</p>
+  }
+
+  <button type="button" class="sign-out" (click)="signOut()">Sign out</button>
+</section>

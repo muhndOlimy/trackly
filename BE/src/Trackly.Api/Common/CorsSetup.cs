@@ -13,7 +13,9 @@ public static class CorsSetup
         services.AddCors(options => options.AddPolicy(PolicyName, policy => policy
             .WithOrigins(origins)
             .AllowAnyHeader()
-            .AllowAnyMethod()));
+            .AllowAnyMethod()
+            // Browsers hide non-standard response headers from JS unless they are exposed.
+            .WithExposedHeaders(SlidingRenewalJwtBearerEvents.RefreshedTokenHeader)));
 
         return services;
     }
