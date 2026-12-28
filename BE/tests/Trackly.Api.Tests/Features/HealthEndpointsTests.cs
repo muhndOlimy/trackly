@@ -1,8 +1,10 @@
+using System.Net;
 using Trackly.Api.Features.Health;
+using Trackly.Api.Tests.Infrastructure;
 
 namespace Trackly.Api.Tests.Features;
 
-public class HealthEndpointsTests
+public class HealthEndpointsTests(TestApiFactory factory) : IClassFixture<TestApiFactory>
 {
     [Fact]
     public void GetHealth_ReturnsOkWithCurrentTime()
@@ -15,8 +17,11 @@ public class HealthEndpointsTests
         Assert.Equal(now, result.Value.Time);
     }
 
-    private sealed class FixedTimeProvider(DateTimeOffset now) : TimeProvider
+    [Fact]
+    public async Task Health_WithoutToken_Returns200()
     {
-        public override DateTimeOffset GetUtcNow() => now;
+        var response = await factory.CreateClient().GetAsync("/health");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 }

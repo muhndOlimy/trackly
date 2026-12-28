@@ -1,3 +1,7 @@
 <main dir="auto">
   <router-outlet />
 </main>
+
+@if (auth.reauthRequired()) {
+  <app-sign-in-overlay />
+}
